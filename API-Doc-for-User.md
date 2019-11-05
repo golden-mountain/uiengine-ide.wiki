@@ -11,18 +11,18 @@ import { en } from 'uiengine'
 A. Plugins
 ``` TypeScript
 import * as plugins from './plugins';
-en.register.plugin(plugins);
+en.plugin.register(plugins);
 ```
 B. Listeners
 ``` TypeScript
 import * as listeners from './configs';
-en.register.listener(listeners);
+en.listener.register(listeners);
 ```
 
 C. Configs
 ``` TypeScript
 import * as configs from './configs';
-en.register.config(configs);
+en.config.register(configs);
 ```
 
 * Get Root UI Node
@@ -91,6 +91,11 @@ const error = uiNode.error
 uiNode.schema.update({component: 'antd:Input'})
 ```
 
+* Update attached component
+``` Typescript
+uiNode.render();
+```
+
 2. UI Schema
 Any Schema update will rerender the UI
 
@@ -110,6 +115,8 @@ uiSchema.component = 'antd:Input'
 // or props
 uiSchema.props.value = 'any value'
 ```
+
+
 ### Data
 * Fetch Data Node 
 A. By UINode(recommend)
@@ -171,3 +178,33 @@ const propName= stateNode.propName;
 
 ## Plugins
 
+Plugin Object mounted under **en**, so we should import **en** first
+``` Typescript
+import { en } from 'uiengine'
+```
+* Get plugins register info
+``` Typescript
+const name = en.plugin.info('name');
+// or 
+const name = en.plugin.info.name
+```
+
+* Get plugins params
+``` Typescript
+const key = en.plugin.params.get('key')
+// or 
+const key = en.plugin.params.key;
+```
+
+* Inject plugins with params
+``` Typescript
+en.plugin.params.set({key: 'value'});
+// or 
+en.plugin.params.key = 'value';
+```
+
+* Inject a new plugin
+``` Typescript
+import {MyPlugin} from './plugins/MyPlugin'
+en.plugin.load(MyPlugin);
+```
