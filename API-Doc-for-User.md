@@ -66,16 +66,45 @@ uiSchema.component = 'antd:Input'
 uiSchema.props.value = 'any value'
 ```
 ### Data
+* Fetch Data Node 
+A. By UINode(recommend)
+``` Typescript
+const dataNode = uiNode.data;
+```
+B. By data func
+``` Typescript
+import { data } from 'uiengine'
+// method 1:
+const dataNode = data({id: 'any-id'}, 'layout_id');
+// method 2: 
+const dataNode = data.layout('layout_id').select({id: 'any-id'});
+// method 3:
+const dataNode = data.select({id: 'any-id'});
+```
+* Update Data Node, Component will be rerendered
+``` Typescript
+dataNode.update({key: 'value});
+// or
+dataNode.key = 'value';
+```
+* Get Data Node info
+``` Typescript
+const error = dataNode.error;
+// or any data
+const key = dataNode.key;
+```
 
 ### State
+Readonly Node
+
 * Fetch State Node 
 A. By UINode(recommend)
 ``` Typescript
 const stateNode = uiNode.state;
 ```
-B. state func
+B. By state func
 ``` Typescript
-import {state} from 'uiengine'
+import { state } from 'uiengine'
 // Post an params
 const stateNode = state({id: 'any-id'}, 'layout_id');
 // or 
