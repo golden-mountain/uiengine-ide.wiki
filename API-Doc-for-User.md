@@ -3,7 +3,7 @@
 ## Engine 
 * Import Engine
 ``` Typescript
-import { en } from 'uiengine'
+import { engine } from 'uiengine'
 ```
 
 * Registers
@@ -11,23 +11,23 @@ import { en } from 'uiengine'
 A. Plugins
 ``` TypeScript
 import * as plugins from './plugins';
-en.plugin.register(plugins);
+engine.plugin.register(plugins);
 ```
 B. Listeners
 ``` TypeScript
 import * as listeners from './configs';
-en.listener.register(listeners);
+engine.listener.register(listeners);
 ```
 
 C. Configs
 ``` TypeScript
 import * as configs from './configs';
-en.config.register(configs);
+engine.config.register(configs);
 ```
 
 * Get Root UI Node
 ``` TypeScript
-const rootNode = en.layout('layout_id')
+const rootNode = engine.layout('layout_id')
 ```
 
 * Active Layout
@@ -37,9 +37,9 @@ If the layout did not loaded, it will load first, active Layout will set default
 _The Layout object same as ui.layout_
 
 ``` TypeScript
-en.layout('layout_id').active();
+engine.layout('layout_id').active();
 // or
-en.layout.active('layout_id');
+engine.layout.active('layout_id');
 ```
 
 * Replace Layout
@@ -47,7 +47,7 @@ en.layout.active('layout_id');
 Alias layout.active , replace Layout will also active the layout
 
 ``` TypeScript
-en.layout('layout_id').replace();
+engine.layout('layout_id').replace();
 ```
 
 ## Node
@@ -180,31 +180,31 @@ const propName= stateNode.propName;
 
 Plugin Object mounted under **en**, so we should import **en** first
 ``` Typescript
-import { en } from 'uiengine'
+import { engine } from 'uiengine'
 ```
 * Get plugins register info
 ``` Typescript
-const name = en.plugin.info('name');
+const name = engine.plugin.info('name');
 // or 
-const name = en.plugin.info.name
+const name = engine.plugin.info.name
 ```
 
 * Get plugins params
 ``` Typescript
-const key = en.plugin.params.get('key')
+const key = engine.plugin.params.get('key')
 // or 
-const key = en.plugin.params.key;
+const key = engine.plugin.params.key;
 ```
 
 * Inject plugins with params
 ``` Typescript
 en.plugin.params.set({key: 'value'});
 // or 
-en.plugin.params.key = 'value';
+engine.plugin.params.key = 'value';
 ```
 
 * Inject a new plugin
 ``` Typescript
 import {MyPlugin} from './plugins/MyPlugin'
-en.plugin.load(MyPlugin);
+engine.plugin.load(MyPlugin);
 ```
